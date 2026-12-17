@@ -1,0 +1,24 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - "**/*.g.dart"
+    - android/**
+    - ios/**
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+  errors:
+    unawaited_futures: error
+    missing_return: error
+
+linter:
+  rules:
+    # Doc comment em todo membro público vira ruído num app (não é pacote publicado).
+    public_member_api_docs: false
+    # Mantém a sintaxe clássica `NomeDaClasse(...)`, a que todo leitor conhece.
+    unnecessary_type_name_in_constructor: false
+    avoid_print: true
+    prefer_single_quotes: true
