@@ -56,5 +56,10 @@ Future<void> runMainFlow(WidgetTester tester) async {
   await tester.tap(find.textContaining('em 6x'));
   await tester.pumpAndSettle();
   expect(find.text('Simular parcelamento'), findsOneWidget);
+  await tester.scrollUntilVisible(
+    find.byKey(const Key('amountField')),
+    -200,
+    scrollable: verticalList,
+  );
   expect(find.text('1.500,00'), findsOneWidget);
 }

@@ -50,4 +50,22 @@ void main() {
 
     expect(find.text('Antecipação'), findsOneWidget);
   });
+
+  testWidgets('escolher as parcelas não devolve o foco ao campo de valor', (
+    tester,
+  ) async {
+    await pumpApp(tester, testDependencies());
+    await tester.enterText(find.byKey(const Key('amountField')), '100000');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('1x'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('3x').last);
+    await tester.pumpAndSettle();
+
+    final field = tester.widget<EditableText>(find.byType(EditableText));
+    expect(field.focusNode.hasFocus, isFalse);
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(find.text('3x'), findsOneWidget);
+  });
 }

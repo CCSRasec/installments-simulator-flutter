@@ -102,6 +102,8 @@ class _SimulatorPageState extends State<SimulatorPage> {
                 ),
                 initialValue: state.input.installments,
                 decoration: const InputDecoration(labelText: 'Parcelas'),
+                // A key muda ao escolher e o foco cairia de volta no valor.
+                onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
                 items: [
                   for (var n = 1; n <= state.maxInstallments; n++)
                     DropdownMenuItem(value: n, child: Text('${n}x')),
